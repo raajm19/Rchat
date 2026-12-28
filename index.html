@@ -88,6 +88,12 @@ header b i{font-style:normal;color:#e0bd72}
 :root.light .center{background:linear-gradient(#fffaf0,#f0e6cf);color:#14223f}:root.light .center .link{color:#14223f}
 :root.light #chat{background:repeating-linear-gradient(0deg,#0000 0 63px,#a9853d22 63px 64px),repeating-linear-gradient(90deg,#0000 0 63px,#a9853d22 63px 64px) #f7f3ea}
 :root.light .day{color:#6b5420!important}
+.msg a{color:#4ea3ff;text-decoration:underline}
+#peerAbout{opacity:.75}
+#upd{position:fixed;left:12px;right:12px;bottom:16px;z-index:7;background:linear-gradient(90deg,#c9a45c,#f3dfae);color:#14223f;font-weight:700;padding:14px;border-radius:16px;text-align:center}
+#menu,#act{gap:6px}#menu button,#act button,#fwd button{background:#ffffff12;color:inherit;border:1px solid #c9a45c55;text-align:left;padding:13px 18px;font-weight:500;flex-shrink:0}
+#act{justify-content:flex-end;padding:14px}#act button{text-align:center}
+:root.light #menu button,:root.light #act button,:root.light #fwd button{background:#fff}
 #note{position:fixed;left:12px;right:12px;top:12px;z-index:9;background:#222;color:#fff;padding:12px;border-radius:12px}
 </style>
 <section id="loading" class="center"><img class="logo"><p>Loading Rchat…</p></section>
@@ -97,20 +103,24 @@ header b i{font-style:normal;color:#e0bd72}
 <section id="verify" class="center" hidden><h2>Check your email</h2><p>Tap the link we sent you, then come back.<br><b>Not in Inbox? Check your Spam folder.</b></p><button id="verified">I have verified</button><button class="link" id="resend">Send again</button><button class="link out">Use another email</button></section>
 <section id="profile" class="center" hidden><h2>Set up your account</h2><input id="name" placeholder="Your name" maxlength="30"><button id="saveName">Continue</button></section>
 <section id="home" hidden><header><button id="more" aria-label="Menu"><img class="logo" alt="">▾</button><b>R<i>chat</i></b><button id="theme" aria-label="Light or dark mode"></button><button class="plus" id="add" aria-label="Add a person">+</button></header><input id="search" type="search" placeholder="🔍 Search chats"><button id="archBtn" hidden></button><div class="scroll" id="people"></div></section>
-<section id="chat" hidden><header><button id="back" aria-label="Back">‹</button><img id="peerPic" alt="" hidden><b id="peer"></b></header><button id="pinned" hidden></button><div id="selBar" hidden><b id="selCount"></b><button id="selMe">Delete for me</button><button id="selBoth">From both</button><button id="selNo">✕</button></div><div class="scroll" id="list"></div><div id="tray" hidden></div><button id="replyBar" hidden></button><div id="sheet" hidden></div><form id="send"><div class="pill"><button type="button" id="stBtn" aria-label="Stickers">☺</button><input id="text" placeholder="Message" maxlength="2000" autocomplete="off"><button type="button" id="clip" aria-label="Attach">📎</button><button type="button" id="onceBtn" aria-label="View once">①</button></div><button class="go" aria-label="Send">➤</button><input id="anyFile" type="file" hidden><input id="photoIn" type="file" accept="image/*" hidden><input id="videoIn" type="file" accept="video/*" hidden><input id="onceP" type="file" accept="image/*" hidden><input id="onceV" type="file" accept="video/*" hidden><input id="gif" type="file" accept="image/gif" hidden><input id="st" type="file" accept="image/*" hidden></form></section>
-<section id="addBox" class="center" hidden><h2>Add a person</h2><input id="friend" type="email" placeholder="Friend's email"><button id="doAdd">Start chat</button><button class="link" id="cancel">Cancel</button></section>
-<section id="menu" class="center" hidden><button data-go="prof">Change profile</button><button data-go="mail">Change email</button><button id="wallBtn">Home wallpaper</button><button id="wallReset" class="link">Default wallpaper</button><input id="wall" type="file" accept="image/*" hidden><button id="cwBtn">Chat wallpaper</button><button id="cwReset" class="link">Default chat wallpaper</button><input id="cw" type="file" accept="image/*" hidden><button id="readBtn"></button><button id="toPw">Change password</button><button data-go="notif">Notification</button><button class="out">Log out</button><button class="link back">Cancel</button></section>
+<section id="chat" hidden><header><button id="back" aria-label="Back">‹</button><img id="peerPic" alt="" hidden><span class="mid"><b id="peer"></b><small id="peerAbout"></small></span></header><button id="pinned" hidden></button><div id="selBar" hidden><b id="selCount"></b><button id="selMe">Delete for me</button><button id="selBoth">From both</button><button id="selNo">✕</button></div><div class="scroll" id="list"></div><div id="tray" hidden></div><button id="replyBar" hidden></button><div id="sheet" hidden></div><form id="send"><div class="pill"><button type="button" id="stBtn" aria-label="Stickers">☺</button><input id="text" placeholder="Message" maxlength="2000" autocomplete="off"><button type="button" id="clip" aria-label="Attach">📎</button><button type="button" id="onceBtn" aria-label="View once">①</button></div><button class="go" aria-label="Send">➤</button><input id="anyFile" type="file" hidden><input id="photoIn" type="file" accept="image/*" hidden><input id="videoIn" type="file" accept="video/*" hidden><input id="onceP" type="file" accept="image/*" hidden><input id="onceV" type="file" accept="video/*" hidden><input id="gif" type="file" accept="image/gif" hidden><input id="st" type="file" accept="image/*" hidden></form></section>
+<section id="addBox" class="center" hidden><h2>Add a person</h2><input id="friend" autocapitalize="off" placeholder="Friend's username"><button id="doAdd">Start chat</button><button class="link" id="cancel">Cancel</button></section>
+<section id="menu" class="center" hidden><button data-go="prof">Change profile</button><button data-go="mail">Change email</button><button id="wallBtn">Home wallpaper</button><button id="wallReset" class="link">Default wallpaper</button><input id="wall" type="file" accept="image/*" hidden><button id="cwBtn">Chat wallpaper</button><button id="cwReset" class="link">Default chat wallpaper</button><input id="cw" type="file" accept="image/*" hidden><button data-go="priv">Privacy</button><button id="userBtn">Username</button><button id="soundBtn"></button><button id="newBtn">What's new</button><button id="toPw">Change password</button><button data-go="notif">Notification</button><button class="out">Log out</button><button class="link back">Cancel</button></section>
 <section id="pw" class="center" hidden><h2>Change password</h2><input id="oldPw" type="password" placeholder="Current password"><input id="newPw" type="password" placeholder="New password (6+ characters)"><button id="savePw">Save</button><button class="link back">Cancel</button></section>
 <section id="prof" class="center" hidden><h2>Change profile</h2><label>Profile picture<br><input id="photo" type="file" accept="image/*"></label><input id="pname" placeholder="Name" maxlength="30"><input id="about" placeholder="About" maxlength="120"><button id="saveProf">Save</button><button class="link back">Cancel</button></section>
 <section id="mail" class="center" hidden><h2>Change email</h2><p><b>Warning:</b> your current chats stay with the old email and will not move to the new one.</p><input id="newMail" type="email" placeholder="New email"><input id="mailPw" type="password" placeholder="Current password"><button id="saveMail">Send verification link</button><button class="link back">Cancel</button></section>
-<section id="notif" class="center" hidden><h2>Notification</h2><p>Alerts work while Rchat is running in the background. They stop if you swipe the app away. Set battery use to Unrestricted for Rchat.</p><button id="toggle"></button><button class="link back">Back</button></section>
+<section id="notif" class="center" hidden><h2>Notification</h2><p>Alerts work while Rchat is running in the background. They stop if you swipe the app away. Set battery use to Unrestricted for Rchat.</p><button id="toggle"></button><button id="battery">Fix battery setting</button><p>If alerts do not arrive, set Battery to <b>Unrestricted</b>.</p><button class="link back">Back</button></section>
 <section id="who" class="center" hidden><div id="whoPic"></div><h2 id="whoName"></h2><p id="whoAbout"></p><button id="favBtn"></button><button id="blockBtn"></button><p>Chat colour</p><div id="colors"></div><button class="link back">Back</button></section>
-<section id="act" class="center" hidden><button id="aSel">Select multiple</button><button id="aCopy">Copy</button><button id="aPin">Pin</button><button id="aEdit">Edit</button><button id="aMe">Delete for me</button><button id="aBoth">Delete from both devices</button><button class="link" onclick="document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='chat')">Cancel</button></section>
+<section id="act" class="center" hidden><button id="aFwd">Forward</button><button id="aSel">Select multiple</button><button id="aCopy">Copy</button><button id="aPin">Pin</button><button id="aEdit">Edit</button><button id="aMe">Delete for me</button><button id="aBoth">Delete from both devices</button><button class="link" onclick="document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='chat')">Cancel</button></section>
 <section id="editBox" class="center" hidden><h2>Edit message</h2><textarea id="editText" rows="4" maxlength="2000"></textarea><button id="saveEdit">Save</button><button class="link" onclick="document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=='chat')">Cancel</button></section>
 <section id="react" class="center" hidden><h2>React</h2><div id="five"></div><div id="more5" hidden><div id="grid"></div><input id="emo" placeholder="Or type any emoji"><button id="addEmo">React</button></div><button class="link" onclick="goBack()">Cancel</button></section>
 <section id="stk" class="center" hidden><canvas id="cv" width="512" height="512"></canvas><label>Zoom (drag photo to crop) <input id="zoom" type="range" min="1" max="4" step="0.05"></label><input id="sText" placeholder="Text on sticker" maxlength="30"><div id="sColors"></div><button id="saveSt">Save sticker</button><button class="link" onclick="goBack()">Cancel</button></section>
 <div id="view" hidden><div id="media" style="display:contents"></div><button id="closeView">Close</button></div>
 <section id="rowMenu" class="center" hidden><h2 id="rowName"></h2><button id="rArch"></button><button id="rPin"></button><button id="rDel"></button><button class="link" onclick="goBack()">Cancel</button></section>
+<section id="priv" class="center" hidden><h2>Privacy</h2><button id="readBtn"></button><button id="hideBtn"></button><button id="shotBtn"></button><button class="link back">Back</button></section>
+<section id="uname" class="center" hidden><h2>Choose a username</h2><p>Friends add you with this. Letters, numbers and _ (3 to 20).</p><input id="un" autocapitalize="off" maxlength="20" placeholder="username"><button id="saveUn">Save</button><button class="link back">Later</button></section>
+<section id="fwd" class="center" hidden><h2>Forward to</h2><div id="fwdList" style="display:contents"></div><button class="link" onclick="goBack()">Cancel</button></section>
+<div id="upd" hidden></div>
 <div id="note" role="alert" hidden></div>
 <script type="module">
 const $=i=>document.getElementById(i);
@@ -182,10 +192,10 @@ function watch(other){
     seen=new Set(s.docs.map(d=>d.id));remember(other,s.docs);
     if(visible)markRead(other,list);
     unread[other]=list.filter(m=>m.from!==me&&at(m)>+(localStorage[key("read",other)]||0)).length;paint();
-    if(fresh.length&&!visible&&notifyOn()){const m=fresh.at(-1).data();window.Phone?.show(await nameOf(other),unread[other]+" new: "+(m.text||"Picture"))}})}
+    if(fresh.length&&visible)ping(520);if(fresh.length&&!visible&&notifyOn()){const m=fresh.at(-1).data();window.Phone?.show(await nameOf(other),unread[other]+" new"+(localStorage.hideText?" message":": "+(m.text||"Picture")))}})}
 async function person(o){
   const p=await userOf(o),mine=F.doc(db,"blocks",me,"list",o);let isB=false;try{isB=(await F.getDoc(mine)).exists()}catch(e){note(e.code)}
-  $("whoPic").replaceChildren(...(p.photo?[pic(p.photo)]:[]));$("whoName").textContent=p.name||o;$("whoAbout").textContent=(p.about||"")+" ("+o+")";
+  $("whoPic").replaceChildren(...(p.photo?[pic(p.photo)]:[]));$("whoName").textContent=p.name||o;$("whoAbout").textContent=(p.username?"@"+p.username:o)+(p.about?" · "+p.about:"");
   const label=()=>{$("favBtn").textContent=fav(o)?"Unpin":"Pin to top";$("blockBtn").textContent=isB?"Unblock":"Block"};label();
   $("favBtn").onclick=()=>{fav(o)?localStorage.removeItem(key("fav",o)):localStorage[key("fav",o)]=1;label();paint()};
   $("blockBtn").onclick=run(async()=>{if(isB)await F.deleteDoc(mine);else await F.setDoc(mine,{on:true});isB=!isB;label();note(isB?"Blocked":"Unblocked")});
@@ -198,7 +208,7 @@ async function enter(){
   home()}
 $("saveName").onclick=run(async()=>{const name=$("name").value.trim();if(!name)return note("Enter your name");await F.setDoc(F.doc(db,"users",me),{name});home()});
 function home(){
-  show("home");stopHome?.();
+  show("home");askName();stopHome?.();
   stopHome=F.onSnapshot(F.query(F.collection(db,"chats"),F.where("members","array-contains",me)),async s=>{
     const rows=await Promise.all(s.docs.map(async d=>{const other=d.data().members.find(m=>m!==me),b=document.createElement("button");b.className="row";const p=await userOf(other);watch(other);b.dataset.other=other;const i=p.photo?pic(p.photo):document.createElement("span");i.className="av";if(!p.photo)i.textContent=(p.name||other)[0].toUpperCase();i.onclick=e=>{e.stopPropagation();person(other)};
 const mid=document.createElement("span");mid.className="mid";const t=document.createElement("b"),pv=document.createElement("small");t.textContent=p.name||other;pv.className="pv";mid.append(t,pv);
@@ -209,7 +219,7 @@ const go=run(()=>open(other));b.onclick=e=>{if(!held)go(e)};return b}));
     $("people").replaceChildren(...rows);paint()},e=>note(e.code))}
 async function open(other){
   const id=[me,other].sort().join("|");
-  current=lastPeer=other;$("sheet").hidden=true;userOf(other).then(p=>{if(current!==other)return;const ok=String(p.photo).startsWith("data:image/");$("peerPic").hidden=!ok;if(ok)$("peerPic").src=p.photo});setReply("");applyWall();$("tray").hidden=true;$("peer").textContent=await nameOf(other);$("list").replaceChildren();show("chat");stopChat?.();
+  current=lastPeer=other;$("sheet").hidden=true;userOf(other).then(p=>{if(current!==other)return;$("peerAbout").textContent=p.about||"";const ok=String(p.photo).startsWith("data:image/");$("peerPic").hidden=!ok;if(ok)$("peerPic").src=p.photo});setReply("");applyWall();$("tray").hidden=true;$("peer").textContent=await nameOf(other);$("list").replaceChildren();show("chat");stopChat?.();
   msgs=F.collection(db,"chats",id,"messages");
   const chat=F.doc(db,"chats",id),gone=()=>JSON.parse(localStorage["gone:"+me]||"[]");
   let docs=[],pin=null,count=0,picked=null,readAt=0,sent=0;
@@ -226,7 +236,7 @@ async function open(other){
       if(today!==day){day=today;const h=document.createElement("div");h.className="day";h.textContent=day;out.push(h)}
       const x=document.createElement("div");x.className="msg"+(m.from===me?" me":"");x.id="m"+d.id;
       if(m.reply){const q=document.createElement("blockquote");q.textContent=m.reply;x.append(q)}
-      if(m.img){const i=pic(m.img);i.onload=()=>$("list").scrollTop=1e9;x.append(i)}else x.append(m.text);
+      if(m.img){const i=pic(m.img);i.onload=()=>$("list").scrollTop=1e9;x.append(i)}else String(m.text).split(/(https?:\/\/[^\s]+|www\.[^\s]+)/g).forEach((t,n)=>{if(!(n%2))return x.append(t);const l=document.createElement("a");l.textContent=t;l.ontouchstart=l.ontouchend=v=>v.stopPropagation();l.onclick=v=>{v.stopPropagation();window.Phone?.open(t.startsWith("www.")?"https://"+t:t)};x.append(l)});
       const small=document.createElement("small");small.textContent=(m.edited?"edited · ":"")+t.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
       x.append(small);
       if(m.from===me){const o=document.createElement("span"),seen=!d.metadata.hasPendingWrites&&at(m)<=readAt;o.className="dot"+(seen?" seen":"");o.textContent=seen?"●":"○";small.append(o)}
@@ -238,7 +248,7 @@ async function open(other){
     $("pinned").hidden=!pin;if(pin)$("pinned").textContent="📌 "+pin.text};
   function actions(mid,m){
     const ref=F.doc(msgs,mid),mine=m.from===me,isPin=pin?.id===mid,done=()=>show("chat");
-    $("aCopy").hidden=!m.text;$("aEdit").hidden=!(mine&&m.text);$("aBoth").hidden=!mine;
+    $("aFwd").hidden=!!m.file;$("aFwd").onclick=()=>forward(m);$("aCopy").hidden=!m.text;$("aEdit").hidden=!(mine&&m.text);$("aBoth").hidden=!mine;
     $("aSel").onclick=()=>{picked=new Set([mid]);selBar();done();draw()};
     $("selMe").onclick=()=>{localStorage["gone:"+me]=JSON.stringify([...gone(),...picked]);$("selNo").onclick()};
     $("selBoth").onclick=run(async()=>{const own=docs.filter(d=>picked.has(d.id)&&d.data().from===me);if(own.length!==picked.size)throw Error("Delete for both works only on your own messages");
@@ -293,7 +303,7 @@ window.keyboardImage=run(async u=>{if($("chat").hidden||!String(u).startsWith("d
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=run(async()=>{const g=b.dataset.go;
   if(g==="prof"){const p=await userOf(me);$("pname").value=p.name||"";$("about").value=p.about||""}
   if(g==="notif")label();show(g)}));
-$("saveProf").onclick=run(async()=>{const name=$("pname").value.trim();if(!name)throw Error("Enter your name");const data={name,about:$("about").value.trim()},f=$("photo").files[0];if(f)data.photo=await shrink(f,160);
+$("saveProf").onclick=run(async()=>{const name=$("pname").value.trim();if(!name)throw Error("Enter your name");const data={name,about:$("about").value.trim()},f=$("photo").files[0];if(f)data.photo=await shrink(f,480);
   await F.setDoc(F.doc(db,"users",me),data,{merge:true});users.delete(me);$("photo").value="";show("home");home();note("Profile saved")});
 $("saveMail").onclick=run(async()=>{const n=$("newMail").value.trim().toLowerCase();if(!n)throw Error("Enter the new email");
   await Au.reauthenticateWithCredential(auth.currentUser,Au.EmailAuthProvider.credential(auth.currentUser.email,$("mailPw").value));
@@ -327,7 +337,23 @@ async function upload(f,once){const to=current,box=msgs;
   await F.addDoc(box,{text:"",file:{id,name,type,size:f.size,n,...(once&&{once:true})},from:me,at:F.serverTimestamp()});
   u.n+=f.size;localStorage.usage=JSON.stringify(u);
   note(u.n>40*MB?"Sent. Warning: "+mb(u.n)+" of today's 50 MB used.":"Sent")}
-function closeView(){$("view").hidden=true;$("media").replaceChildren();window.Phone?.secure(false)}
+function closeView(){$("view").hidden=true;$("media").replaceChildren();window.Phone?.secure(!!localStorage.shots)}
+let ac;function ping(hz){if(localStorage.mute)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.15);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}window.Phone?.buzz?.(30)}
+function forward(m){$("fwdList").replaceChildren(...[...$("people").children].filter(r=>r.dataset.other).map(r=>{const b=document.createElement("button"),o=r.dataset.other;b.textContent=r.querySelector("b").textContent;
+  b.onclick=run(async()=>{await F.addDoc(F.collection(db,"chats",[me,o].sort().join("|"),"messages"),{text:m.text||"",...(m.img&&{img:m.img}),from:me,at:F.serverTimestamp()});ping(880);show("chat");note("Forwarded")});return b}));show("fwd")}
+const flagBtn=(id,k,label,onWhenSet,after)=>{const set=()=>$(id).textContent=label+": "+(!!localStorage[k]===onWhenSet?"ON":"OFF");set();$(id).onclick=()=>{localStorage[k]?localStorage.removeItem(k):localStorage[k]=1;set();after?.()}};
+flagBtn("soundBtn","mute","Sound and vibration",false);flagBtn("hideBtn","hideText","Hide text in notifications",true);
+flagBtn("shotBtn","shots","Block screenshots",true,()=>window.Phone?.secure(!!localStorage.shots));if(localStorage.shots)window.Phone?.secure(true);
+$("battery").onclick=()=>window.Phone?.battery?.();
+$("userBtn").onclick=run(async()=>{const p=await userOf(me);if(p.username)return note("Your username is @"+p.username);show("uname")});
+$("saveUn").onclick=run(async()=>{const u=$("un").value.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(u))throw Error("Use 3 to 20 letters, numbers or _");
+  const ref=F.doc(db,"usernames",u);if((await F.getDocFromServer(ref)).exists())throw Error("This username is taken. Try another.");
+  const b=F.writeBatch(db);b.set(ref,{email:me});b.set(F.doc(db,"users",me),{username:u},{merge:true});await b.commit();users.delete(me);show("home");note("Your username is @"+u)});
+const banner=(text,act)=>{$("upd").textContent=text;$("upd").hidden=false;$("upd").onclick=act};
+window.updateReady=()=>banner("✨ Update your app. Tap here.",()=>window.Phone?.restart());
+$("newBtn").onclick=()=>note("New: usernames, forward, sounds, links, privacy settings and a new menu.");
+document.addEventListener("click",e=>{const i=e.target;if(i.tagName==="IMG"&&(i.id==="peerPic"||i.closest("#whoPic"))){const z=document.createElement("img");z.src=i.src;z.style.width="100%";z.onclick=()=>z.style.transform=z.style.transform?"":"scale(2.2)";$("media").replaceChildren(z);$("view").hidden=false}});
+function askName(){userOf(me).then(p=>{if(!p.username&&!sessionStorage.asked){sessionStorage.asked=1;banner("Choose your username. Tap here.",()=>{$("upd").hidden=true;show("uname")})}else if(p.username&&$("upd").textContent.startsWith("Choose"))$("upd").hidden=true})}
 $("closeView").onclick=closeView;
 async function viewOnce(f,b){b.disabled=true;try{
   const bytes=[];for(let i=0;i<f.n;i++){note("Opening "+Math.round(i/f.n*100)+"%");const s=await F.getDocFromServer(part(f.id,i));if(!s.exists())throw Error("Already opened or expired");bytes.push(Uint8Array.from(atob(s.data().d),c=>c.charCodeAt(0)))}
@@ -358,6 +384,8 @@ function gestures(x,tap,hold,swipe){
   x.ontouchcancel=()=>{clearTimeout(timer);x.style.transform=""};
   x.oncontextmenu=e=>e.preventDefault();x.onclick=tap}
 window.goBack=()=>{
+  if(["priv","uname"].includes([...document.querySelectorAll("section")].find(s=>!s.hidden)?.id)){show("menu");return true}
+  if(!$("fwd").hidden){show("chat");return true}
   if(!$("rowMenu").hidden){show("home");return true}
   if(!$("home").hidden&&($("search").value||showArch)){$("search").value="";showArch=false;paint();return true}
   if(!$("view").hidden){closeView();return true}
@@ -380,11 +408,12 @@ $("search").oninput=paint;$("archBtn").onclick=()=>{showArch=!showArch;paint()};
 $("add").onclick=()=>show("addBox");
 $("cancel").onclick=()=>show("home");
 $("back").onclick=()=>{current=null;stopChat?.();show("home")};
-$("doAdd").onclick=run(async()=>{const f=$("friend").value.trim().toLowerCase();
-  if(!f.includes("@")||f.includes("|")||f.includes("/")||f===me)return note("Enter your friend's email");
+$("doAdd").onclick=run(async()=>{let f=$("friend").value.trim().toLowerCase();
+  if(f&&!f.includes("@")){const s=await F.getDoc(F.doc(db,"usernames",f.replace(/^@/,"")));if(!s.exists())return note("No user with this username");f=s.data().email}
+  if(!f.includes("@")||f.includes("|")||f.includes("/")||f===me)return note("Enter your friend's username");
   const members=[me,f].sort();
   await F.setDoc(F.doc(db,"chats",members.join("|")),{members},{merge:true});localStorage.removeItem(key("hidden",f));localStorage.removeItem(key("arch",f));$("friend").value="";await open(f)});
-$("send").onsubmit=run(async()=>{const text=$("text").value.trim();if(!text)return;$("text").value="";const q=reply;setReply("");await F.addDoc(msgs,{text,from:me,at:F.serverTimestamp(),...(q&&{reply:q})})});
+$("send").onsubmit=run(async()=>{const text=$("text").value.trim();if(!text)return;$("text").value="";ping(880);const q=reply;setReply("");await F.addDoc(msgs,{text,from:me,at:F.serverTimestamp(),...(q&&{reply:q})})});
 Au.onAuthStateChanged(auth,run(async()=>{
   const user=auth.currentUser;
   if(!user){window.Phone?.keep(false);unwatch();current=null;stopHome?.();stopChat?.();return show(localStorage.seen?"auth":"welcome")}
