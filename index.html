@@ -132,6 +132,16 @@ header{box-shadow:0 3px 14px #0003}
 :root.glass .sheet,:root.glass #act{background:#ffffffc7;backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);border-top:1px solid #fff}
 :root.glass .center:not(.sheet) button:not(.link){border:1px solid var(--edge);box-shadow:inset 0 1px 0 #ffffff66,0 4px 14px #0003}
 :root.glass #send .go,:root.glass header .plus{box-shadow:inset 0 2px 2px #ffffff88,0 4px 12px #0004}
+#gPic{align-self:center}#gPic .av{display:block;width:90px;height:90px;line-height:90px;font-size:2rem}
+#gList{max-height:none}#gList div{display:flex;align-items:center;gap:10px}#gList .av{width:44px;height:44px;line-height:44px;flex:none}#gList .mid{white-space:pre-line}#gList button{padding:8px 10px;flex:none}
+.av{border-radius:50%;object-fit:cover;text-align:center;background:#dbe2f0;color:#14223f;display:inline-block}
+:root.light.glass #chat{background-image:radial-gradient(circle at 5% 25%,#8b5cf699,transparent 42%),radial-gradient(circle at 100% 50%,#38bdf88c,transparent 45%),radial-gradient(circle at 20% 85%,#f472b680,transparent 45%)}
+:root.glass .msg,:root.light.glass .msg{background:linear-gradient(135deg,#ffffffb3,#ffffff66);color:#14223f;border:1px solid #ffffffd9;box-shadow:inset 0 1px 1px #fff,0 6px 18px #2e1a5e33;border-radius:22px 22px 22px 6px}
+:root.glass .msg.me{background:linear-gradient(135deg,#7c5ce0d9,#4c2f9e99);color:#fff;border-color:#ffffff66;box-shadow:inset 0 1px 1px #ffffff99,0 6px 18px #0004;border-radius:22px 22px 6px 22px}
+:root.light.glass .msg.me{background:linear-gradient(135deg,#d9fdd3e6,#b9f0c099);color:#14200f;border-color:#ffffffd9}
+:root.glass .msg.me .tick.seen{color:#c4b5fd}:root.light.glass .msg.me .tick.seen{color:#7c3aed}
+:root.glass .day{background:#ffffff66;border:1px solid #ffffff99;border-radius:20px;padding:4px 14px;color:#2e1a5e!important}
+:root.glass #send{margin:0 8px 8px;border-radius:32px;background:#ffffff33;border:1px solid var(--edge);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);box-shadow:inset 0 1px 0 #ffffff88,0 8px 24px #0003}
 </style>
 <section id="loading" class="center"><div class="orbit"><img class="logo" alt=""></div><p>Loading Rchat…</p><div class="dots"><i></i><i></i><i></i></div></section>
 <section id="setup" class="center" hidden><h2>Connect Firebase</h2><p>Paste your firebaseConfig code. This is needed once.</p><textarea id="cfg" rows="9"></textarea><button id="saveCfg">Save</button></section>
@@ -140,7 +150,7 @@ header{box-shadow:0 3px 14px #0003}
 <section id="reg" class="center" hidden><h2>Create account</h2><input id="email" type="email" placeholder="Email"><input id="p1" type="password" placeholder="Create password (8+ characters)"><input id="p2" type="password" placeholder="Re-enter password"><input id="newUser" autocapitalize="off" maxlength="20" placeholder="Username"><button id="signup">OK</button><button class="link" id="toLogin">I already have an account</button></section>
 <section id="verify" class="center" hidden><h2>Check your email</h2><p>Tap the link we sent you, then come back.<br><b>Not in Inbox? Check your Spam folder.</b></p><button id="verified">I have verified</button><button class="link" id="resend">Send again</button><button class="link out">Use another email</button></section>
 <section id="profile" class="center" hidden><h2>Set up your account</h2><input id="name" placeholder="Your name" maxlength="30"><button id="saveName">Continue</button></section>
-<section id="home" hidden><header><button id="more" aria-label="Menu"><img class="logo" alt="">▾</button><b>R<i>chat</i> <small>3.2</small></b><button id="theme" aria-label="Light or dark mode"></button><button class="plus" id="add" aria-label="Add a person">+</button></header><input id="search" type="search" placeholder="🔍 Search chats"><button id="archBtn" hidden></button><div class="scroll" id="people"></div></section>
+<section id="home" hidden><header><button id="more" aria-label="Menu"><img class="logo" alt="">▾</button><b>R<i>chat</i> <small>3.3</small></b><button id="theme" aria-label="Light or dark mode"></button><button class="plus" id="add" aria-label="Add a person">+</button></header><input id="search" type="search" placeholder="🔍 Search chats"><button id="archBtn" hidden></button><div class="scroll" id="people"></div></section>
 <section id="chat" hidden><header><button id="back" aria-label="Back">‹</button><img id="peerPic" alt="" hidden><span class="mid"><b id="peer"></b><small id="peerAbout"></small></span></header><button id="pinned" hidden></button><div id="selBar" hidden><b id="selCount"></b><button id="selMe">Delete for me</button><button id="selBoth">From both</button><button id="selNo">✕</button></div><div class="scroll" id="list"></div><div id="tray" hidden></div><button id="replyBar" hidden></button><div id="sheet" hidden></div><form id="send"><div class="pill"><button type="button" id="stBtn" aria-label="Stickers">☺</button><textarea id="text" rows="1" placeholder="Message" maxlength="2000"></textarea><button type="button" id="clip" aria-label="Attach">📎</button><button type="button" id="onceBtn" aria-label="View once">①</button></div><button class="go" aria-label="Send">➤</button><input id="anyFile" type="file" hidden><input id="photoIn" type="file" accept="image/*" hidden><input id="videoIn" type="file" accept="video/*" hidden><input id="onceP" type="file" accept="image/*" hidden><input id="onceV" type="file" accept="video/*" hidden><input id="gif" type="file" accept="image/gif" hidden><input id="st" type="file" accept="image/*" hidden></form></section>
 <section id="addBox" class="center" hidden><h2>Add a person</h2><button id="newGroup" type="button">👥 New group</button><input id="friend" autocapitalize="off" placeholder="Friend's username"><button id="doAdd">Start chat</button><button class="link" id="cancel">Cancel</button></section>
 <section id="menu" class="center" hidden><button data-go="prof">Change profile</button><button data-go="mail">Change email</button><button id="wallBtn">Home wallpaper</button><button id="wallReset" class="link">Default wallpaper</button><input id="wall" type="file" accept="image/*" hidden><button id="cwBtn">Chat wallpaper</button><button id="cwReset" class="link">Default chat wallpaper</button><input id="cw" type="file" accept="image/*" hidden><button data-go="priv">Privacy</button><button id="lookBtn">🎨 Colours</button><button id="userBtn">Username</button><button id="soundBtn"></button><button id="newBtn">What's new</button><button id="toPw">Change password</button><button data-go="notif">Notification</button><button class="out">Log out</button><button class="link back">Cancel</button></section>
@@ -160,7 +170,7 @@ header{box-shadow:0 3px 14px #0003}
 <section id="fwd" class="center" hidden><h2>Forward to</h2><div id="fwdList" style="display:contents"></div><button class="link" onclick="goBack()">Cancel</button></section>
 <div id="upd" hidden></div>
 <section id="grp" class="center" hidden><h2>New group</h2><input id="gTitle" maxlength="30" placeholder="Group name"><div id="gPick"></div><button id="gCreate">Create</button><button class="link back">Cancel</button></section>
-<section id="gInfo" class="center" hidden><h2 id="gName"></h2><p id="gCount"></p><div id="gList"></div><input id="gUser" autocapitalize="off" placeholder="Username to add"><button id="gAdd">Add member</button><button id="gLeave">Leave group</button><button class="link" onclick="goBack()">Back</button></section>
+<section id="gInfo" class="center" hidden><div id="gPic"></div><h2 id="gName"></h2><p id="gCount"></p><div id="gList"></div><div id="gAdmin" style="display:contents"><input id="gNew" maxlength="30" placeholder="New group name"><button id="gRename">Rename group</button><button id="gPhotoBtn">Change group photo</button><input id="gPhoto" type="file" accept="image/*" hidden></div><input id="gUser" autocapitalize="off" placeholder="Username to add"><button id="gAdd">Add member</button><button id="gLeave">Leave group</button><button class="link" onclick="goBack()">Back</button></section>
 <section id="look" class="center" hidden><h2>Colours</h2><p>Main colour</p><div id="mainC" class="sw"></div><p>Background (light mode)</p><div id="backC" class="sw"></div><button id="glassBtn"></button><button id="lookReset">Default colours</button><button class="link" onclick="goBack()">Back</button></section>
 <style id="tint"></style>
 <div id="note" role="alert" hidden></div>
@@ -253,11 +263,21 @@ async function presence(o,about){let text=about||"";
 async function groupInfo(o){
   users.delete(o);const g=await userOf(o),ref=F.doc(db,"groups",o.slice(2)),admin=g.admin===me;
   const names=await Promise.all(g.members.map(async e=>{const p=await userOf(e);return{e,p}}));
-  $("gName").textContent=g.name;$("gList").replaceChildren(...names.map(({e,p})=>{const d=document.createElement("div");d.textContent=(p.name||"Member")+(p.username?"  @"+p.username:"")+(e===me?"  (You)":"")+(e===g.admin?"  · Admin":"");return d}));$("gCount").textContent=g.members.length+" members · tap the group name to see this";$("gUser").hidden=$("gAdd").hidden=!admin;
+  $("gName").textContent=g.name;const face=(p,name)=>{const i=String(p.photo).startsWith("data:image/")?pic(p.photo):document.createElement("span");i.className="av";if(!i.src)i.textContent=(name||"?")[0].toUpperCase();return i};
+  $("gPic").replaceChildren(face(g,g.name));
+  $("gList").replaceChildren(...names.map(({e,p})=>{const d=document.createElement("div"),t=document.createElement("span");t.className="mid";t.textContent=(p.name||"Member")+(e===me?" (You)":"")+(e===g.admin?" · Admin":"")+(p.username?"\n@"+p.username:"");d.append(face(p,p.name),t);
+    if(admin&&e!==me){const act=(label,sureText,data,done)=>{const x=document.createElement("button");x.textContent=label;let sure=false;x.onclick=run(async()=>{if(!sure){sure=true;x.textContent=sureText;return}await F.updateDoc(ref,data);await groupInfo(o);note(done)});d.append(x)};
+      act("★","Make admin?",{admin:e},"Admin changed");act("✕","Remove?",{members:F.arrayRemove(e)},"Member removed")}
+    return d}));
+  $("gAdmin").hidden=!admin;$("gNew").value=g.name;
+  $("gRename").onclick=run(async()=>{const name=$("gNew").value.trim();if(!name)throw Error("Enter a name");await F.updateDoc(ref,{name});await groupInfo(o);note("Renamed")});
+  $("gPhotoBtn").onclick=()=>$("gPhoto").click();
+  $("gPhoto").onchange=run(async()=>{const f=$("gPhoto").files[0];$("gPhoto").value="";if(!f)return;await F.updateDoc(ref,{photo:await shrink(f,320)});await groupInfo(o);note("Photo changed")});
+  $("gCount").textContent=g.members.length+" members · tap the group name to see this";$("gUser").hidden=$("gAdd").hidden=!admin;
   $("gAdd").onclick=run(async()=>{const u=$("gUser").value.trim().toLowerCase(),d=u&&await F.getDoc(F.doc(db,"usernames",u));if(!d||!d.exists())throw Error("No user with this username");
     await F.updateDoc(ref,{members:F.arrayUnion(d.data().email)});$("gUser").value="";await groupInfo(o);note("Added")});
   let sure=false;$("gLeave").textContent="Leave group";$("gLeave").onclick=run(async()=>{if(!sure){sure=true;$("gLeave").textContent="Tap again to leave";return}
-    alerts[o.slice(2)]?.();delete alerts[o.slice(2)];stopChat?.();current=null;await F.updateDoc(ref,{members:F.arrayRemove(me)});show("home")});
+    alerts[o.slice(2)]?.();delete alerts[o.slice(2)];stopChat?.();current=null;const next=g.members.find(m=>m!==me);await F.updateDoc(ref,{members:F.arrayRemove(me),...(admin&&next&&{admin:next})});show("home")});
   current=null;lastPeer=o;fromChat=true;show("gInfo")}
 $("newGroup").onclick=()=>{$("gPick").replaceChildren(...[...$("people").children].filter(x=>x.dataset.other&&!isG(x.dataset.other)).map(x=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.value=x.dataset.other;l.append(c," "+x.querySelector("b").textContent);return l}));show("grp")};
 $("gCreate").onclick=run(async()=>{const name=$("gTitle").value.trim(),picked=[...$("gPick").querySelectorAll("input:checked")].map(c=>c.value);
@@ -440,7 +460,7 @@ $("saveUn").onclick=run(async()=>{const u=$("un").value.trim().toLowerCase();if(
   const b=F.writeBatch(db);b.set(ref,{email:me});b.set(F.doc(db,"users",me),{username:u},{merge:true});await b.commit();users.delete(me);show("home");note("Your username is @"+u)});
 const banner=(text,act)=>{$("upd").textContent=text;$("upd").hidden=false;$("upd").onclick=act};
 window.updateReady=()=>banner("✨ Update your app. Tap here.",()=>window.Phone?.restart());
-$("newBtn").onclick=()=>note("Version 3.2: liquid glass and group member list.");
+$("newBtn").onclick=()=>note("Version 3.3: more glass in chats and group admin controls.");
 document.addEventListener("click",e=>{const i=e.target;if(i.tagName==="IMG"&&(i.id==="peerPic"||i.closest("#whoPic"))){const z=document.createElement("img");z.src=i.src;z.style.width="100%";z.onclick=()=>z.style.transform=z.style.transform?"":"scale(2.2)";$("media").replaceChildren(z);$("view").hidden=false}});
 async function claim(u){const b=F.writeBatch(db);b.set(F.doc(db,"usernames",u),{email:me});b.set(F.doc(db,"users",me),{username:u},{merge:true});await b.commit();users.delete(me)}
 function askName(){userOf(me).then(async p=>{const want=localStorage["want:"+me];if(!p.username&&want){try{await claim(want);p={username:want}}catch(e){}localStorage.removeItem("want:"+me)}
