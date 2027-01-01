@@ -186,6 +186,20 @@ header{box-shadow:0 3px 14px #0003}
 :root.ui-paper.ui-paper body,:root.ui-paper.ui-paper #home,:root.ui-paper.ui-paper #chat,:root.ui-paper.ui-paper .center,:root.ui-paper.ui-paper header,:root.ui-paper.ui-paper #send{background:#fff;color:#111;box-shadow:none;border:0}
 :root.ui-paper.ui-paper #people .row{background:#fff;color:#111;border:0;border-bottom:1px solid #eee;border-radius:0}:root.ui-paper.ui-paper .msg,:root.ui-paper.ui-paper #search,:root.ui-paper.ui-paper .pill{background:#f2f2f2;color:#111;border:0;box-shadow:none}:root.ui-paper.ui-paper .msg.me{background:#111;color:#fff}:root.ui-paper header button{color:#111!important;border-color:#ddd}
 :root.glass .msg,:root.glass #people .row,:root.ui-frost .msg,:root.ui-frost #people .row{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#nav,#strip,#chips{display:none}
+:root.nova{--bg:#0f1115;--card:#1a1e26;--ink:#f3f4f6;--hot:#ff6b4a;--accent:#ff6b4a;--navy:#1a1e26}:root.nova.light{--bg:#faf8f5;--card:#fff;--ink:#16181d;--navy:#fff}
+:root.nova.nova body,:root.nova.nova #home,:root.nova.nova #chat,:root.nova.nova .center{background:var(--bg);color:var(--ink)}
+:root.nova.nova header{background:var(--bg);color:var(--ink);box-shadow:none;border:0;padding:16px}:root.nova header b{font-size:2rem}:root.nova header b i{color:var(--hot)}:root.nova.nova header button{color:var(--ink);border-color:#8884}
+:root.nova.nova header .plus{position:fixed;right:18px;bottom:88px;z-index:4;width:60px;height:60px;border-radius:20px;background:var(--hot);color:#fff;border:0;box-shadow:0 8px 20px #ff6b4a66}
+:root.nova #home:not([hidden])~#nav{display:flex}:root.nova #nav{position:fixed;left:12px;right:12px;bottom:10px;z-index:4;background:var(--card);border-radius:26px;padding:6px;box-shadow:0 6px 24px #0005}
+:root.nova #nav button{flex:1;background:none;color:var(--ink);font-size:1.25rem;padding:6px;border-radius:20px}:root.nova #nav small{display:block;font-size:.7rem}:root.nova #nav button.on{background:var(--hot);color:#fff}
+:root.nova #strip{display:flex;gap:12px;overflow-x:auto;padding:4px 16px;flex:none}:root.nova #strip button{background:none;color:var(--ink);padding:4px;flex:none;width:68px}:root.nova #strip .av{display:block;width:58px;height:58px;line-height:58px;margin:0 auto;border-radius:20px;box-shadow:0 0 0 3px var(--hot)!important}
+:root.nova #chips{display:flex;gap:8px;padding:10px 16px 0;flex:none}:root.nova #chips button{background:var(--card);color:var(--ink);padding:7px 16px;border-radius:99px}:root.nova #chips button.on{background:var(--ink);color:var(--bg)}
+:root.nova.nova #search{background:var(--card);color:var(--ink);border:0;border-radius:16px;box-shadow:none}
+:root.nova #people{padding-bottom:160px;gap:10px}:root.nova.nova #people .row{background:var(--card);color:var(--ink);border:0;border-radius:22px;padding:12px;box-shadow:0 2px 8px #0002}:root.nova #people .av{border-radius:18px}
+:root.nova.nova .msg{background:var(--card);color:var(--ink);border:0;border-radius:6px 20px 20px 20px}:root.nova.nova .msg.me{background:var(--hot);color:#fff;border-radius:20px 6px 20px 20px}:root.nova .msg.me .tick,:root.nova .msg.me .tick.seen{color:#fff9}:root.nova .msg.me .tick.seen{color:#fff;text-shadow:0 0 6px #fff}
+:root.nova.nova #send{background:var(--bg)}:root.nova.nova .pill{background:var(--card);border-radius:20px}:root.nova .pill textarea,:root.nova .pill button{color:var(--ink)!important}
+:root.nova.nova .center button:not(.link){background:var(--card);color:var(--ink);border:1px solid #8883;border-radius:16px}
 </style>
 <section id="loading" class="center"><div class="orbit"><img class="logo" alt=""></div><p>Loading Rchat…</p><div class="dots"><i></i><i></i><i></i></div></section>
 <section id="setup" class="center" hidden><h2>Connect Firebase</h2><p>Paste your firebaseConfig code. This is needed once.</p><textarea id="cfg" rows="9"></textarea><button id="saveCfg">Save</button></section>
@@ -194,10 +208,10 @@ header{box-shadow:0 3px 14px #0003}
 <section id="reg" class="center" hidden><h2>Create account</h2><input id="email" type="email" placeholder="Email"><input id="p1" type="password" placeholder="Create password (8+ characters)"><input id="p2" type="password" placeholder="Re-enter password"><input id="newUser" autocapitalize="off" maxlength="20" placeholder="Username"><button id="signup">OK</button><button class="link" id="toLogin">I already have an account</button></section>
 <section id="verify" class="center" hidden><h2>Check your email</h2><p>Tap the link we sent you, then come back.<br><b>Not in Inbox? Check your Spam folder.</b></p><button id="verified">I have verified</button><button class="link" id="resend">Send again</button><button class="link out">Use another email</button></section>
 <section id="profile" class="center" hidden><h2>Set up your account</h2><input id="name" placeholder="Your name" maxlength="30"><button id="saveName">Continue</button></section>
-<section id="home" hidden><header><button id="more" aria-label="Menu"><img class="logo" alt="">▾</button><b>R<i>chat</i> <small>3.7</small></b><button id="theme" aria-label="Light or dark mode"></button><button class="plus" id="add" aria-label="Add a person">+</button></header><input id="search" type="search" placeholder="🔍 Search chats"><button id="archBtn" hidden></button><div class="scroll" id="people"></div></section>
+<section id="home" hidden><header><button id="more" aria-label="Menu"><img class="logo" alt="">▾</button><b>R<i>chat</i> <small>3.8</small></b><button id="theme" aria-label="Light or dark mode"></button><button class="plus" id="add" aria-label="Add a person">+</button></header><div id="strip"></div><input id="search" type="search" placeholder="🔍 Search chats"><div id="chips"><button data-chip="all">All</button><button data-chip="unread">Unread</button><button data-chip="pinned">Pinned</button></div><button id="archBtn" hidden></button><div class="scroll" id="people"></div></section>
 <section id="chat" hidden><header><button id="back" aria-label="Back">‹</button><img id="peerPic" alt="" hidden><span class="mid"><b id="peer"></b><small id="peerAbout"></small></span></header><button id="pinned" hidden></button><div id="selBar" hidden><b id="selCount"></b><button id="selMe">Delete for me</button><button id="selBoth">From both</button><button id="selNo">✕</button></div><div class="scroll" id="list"></div><div id="tray" hidden></div><button id="replyBar" hidden></button><div id="sheet" hidden></div><form id="send"><div class="pill"><button type="button" id="stBtn" aria-label="Stickers">☺</button><textarea id="text" rows="1" placeholder="Message" maxlength="2000"></textarea><button type="button" id="clip" aria-label="Attach">📎</button><button type="button" id="onceBtn" aria-label="View once">①</button></div><button class="go" aria-label="Send">➤</button><input id="anyFile" type="file" hidden><input id="photoIn" type="file" accept="image/*" hidden><input id="videoIn" type="file" accept="video/*" hidden><input id="onceP" type="file" accept="image/*" hidden><input id="onceV" type="file" accept="video/*" hidden><input id="gif" type="file" accept="image/gif" hidden><input id="st" type="file" accept="image/*" hidden><input id="stImport" type="file" accept="image/*" hidden></form></section>
 <section id="addBox" class="center" hidden><h2>Add a person</h2><button id="newGroup" type="button">👥 New group</button><input id="friend" autocapitalize="off" placeholder="Friend's username"><button id="doAdd">Start chat</button><button class="link" id="cancel">Cancel</button></section>
-<section id="menu" class="center" hidden><button id="myBtn">👤 My profile</button><button id="selfBtn">📝 Message yourself</button><button id="lockBtn"></button><button data-go="prof">Change profile</button><button data-go="mail">Change email</button><button id="wallBtn">Home wallpaper</button><button id="wallReset" class="link">Default wallpaper</button><input id="wall" type="file" accept="image/*" hidden><button id="cwBtn">Chat wallpaper</button><button id="cwReset" class="link">Default chat wallpaper</button><input id="cw" type="file" accept="image/*" hidden><button data-go="priv">Privacy</button><button id="styleBtn" class="hot">✨ Design style <b>NEW</b></button><button id="lookBtn">🎨 Colours</button><button id="userBtn">Username</button><button id="soundBtn"></button><button id="newBtn">What's new</button><button id="toPw">Change password</button><button data-go="notif">Notification</button><button class="out">Log out</button><button class="link back">Cancel</button></section>
+<section id="menu" class="center" hidden><button id="myBtn">👤 My profile</button><button id="selfBtn">📝 Message yourself</button><button id="expBtn"></button><button id="lockBtn"></button><button id="appPinBtn">🔑 Set or change app PIN</button><button id="chatPinBtn">🔑 Set or change chat PIN</button><button data-go="prof">Change profile</button><button data-go="mail">Change email</button><button id="wallBtn">Home wallpaper</button><button id="wallReset" class="link">Default wallpaper</button><input id="wall" type="file" accept="image/*" hidden><button id="cwBtn">Chat wallpaper</button><button id="cwReset" class="link">Default chat wallpaper</button><input id="cw" type="file" accept="image/*" hidden><button data-go="priv">Privacy</button><button id="styleBtn" class="hot">✨ Design style <b>NEW</b></button><button id="lookBtn">🎨 Colours</button><button id="userBtn">Username</button><button id="soundBtn"></button><button id="newBtn">What's new</button><button id="toPw">Change password</button><button data-go="notif">Notification</button><button class="out">Log out</button><button class="link back">Cancel</button></section>
 <section id="pw" class="center" hidden><h2>Change password</h2><input id="oldPw" type="password" placeholder="Current password"><input id="newPw" type="password" placeholder="New password (6+ characters)"><button id="savePw">Save</button><button class="link back">Cancel</button></section>
 <section id="prof" class="center" hidden><h2>Change profile</h2><label>Profile picture<br><input id="photo" type="file" accept="image/*"></label><input id="pname" placeholder="Name" maxlength="30"><input id="about" placeholder="About" maxlength="120"><button id="saveProf">Save</button><button class="link back">Cancel</button></section>
 <section id="mail" class="center" hidden><h2>Change email</h2><p><b>Warning:</b> your current chats stay with the old email and will not move to the new one.</p><input id="newMail" type="email" placeholder="New email"><input id="mailPw" type="password" placeholder="Current password"><button id="saveMail">Send verification link</button><button class="link back">Cancel</button></section>
@@ -220,6 +234,8 @@ header{box-shadow:0 3px 14px #0003}
 <section id="styles" class="center" hidden><h2>Design style</h2><p>Tap one to apply it.</p><div id="styleList" style="display:contents"></div><button class="link" onclick="goBack()">Back</button></section>
 <section id="mine" class="center" hidden><div id="myPic"></div><h2 id="myName"></h2><p id="myInfo"></p><button data-go="prof">Edit profile</button><button class="link back">Back</button></section>
 <div id="lock" hidden><h2 id="lockTitle"></h2><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="4 to 8 digits"><button id="pinOk">OK</button><button class="link" id="pinNo">Cancel</button><button class="link" id="pinForgot">Forgot PIN? Log out</button></div>
+<nav id="nav" hidden><button data-tab="chats">💬<small>Chats</small></button><button data-tab="groups">👥<small>Groups</small></button><button data-tab="me">👤<small>Me</small></button><button data-tab="set">⚙️<small>Settings</small></button></nav>
+<section id="seenBy" class="sheet" hidden><h2>Message info</h2><b>✓✓ Seen by</b><p id="seenYes"></p><b>Not seen yet</b><p id="seenNo"></p><button onclick="goBack()">Close</button></section>
 <div id="note" role="alert" hidden></div>
 <script type="module">
 const $=i=>document.getElementById(i);
@@ -264,7 +280,7 @@ let current=null,lastPeer=null,fromChat=false,redraw=()=>{};
 const key=(k,o)=>k+":"+me+":"+o,at=m=>m.at?.toMillis?.()||0,fav=o=>!!localStorage[key("fav",o)];
 const markRead=(o,list)=>{const t=Math.max(0,...list.map(at));if(t>+(localStorage[key("read",o)]||0))localStorage[key("read",o)]=t};
 const flag=(k,o)=>+(localStorage[key(k,o)]||0),lastOf=o=>{try{return JSON.parse(localStorage[key("last",o)]||"null")}catch(e){return null}};
-let showArch=false;
+let showArch=false,tab="chats",chip="all";const nova=()=>!localStorage.classic,locked=o=>!!localStorage[key("lock",o)];
 function remember(o,list){const gone=new Set(JSON.parse(localStorage["gone:"+me]||"[]")),m=list.filter(d=>!gone.has(d.id)).at(-1)?.data({serverTimestamps:"estimate"});if(!m)return;
   const text=m.file?.once?"① View once":m.file?"📎 "+m.file.name:m.img?"Picture":m.text;localStorage[key("last",o)]=JSON.stringify({t:at(m),text:(m.from===me?"You: ":"")+String(text).slice(0,60)})}
 function paint(){
@@ -274,18 +290,19 @@ function paint(){
   for(const r of rows){const o=r.dataset.other,n=unread[o]||0,l=lastOf(o),cl=flag("cleared",o),arch=!!flag("arch",o),gone=!!flag("hidden",o)&&!(l&&l.t>cl),shown=l&&l.t>cl;
     if(arch&&!gone)archived++;
     const name=r.querySelector("b").textContent.toLowerCase();
-    r.hidden=gone||(q?!(name.includes(q)||o.includes(q)):arch!==showArch);
+    r.hidden=gone||(q?!(name.includes(q)||o.includes(q)):arch!==showArch)||(nova()&&!q&&!((tab!=="groups"||isG(o))&&(chip==="unread"?n>0:chip==="pinned"?fav(o):true)));
     r.querySelector(".pv").textContent=(fav(o)?"📌 ":"")+(localStorage[key("lock",o)]?"🔒 Locked":shown?l.text:"Tap to chat");
     const d=shown?new Date(l.t):null;r.querySelector(".tm").textContent=!d?"":d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):d.toLocaleDateString([],{day:"numeric",month:"short"});
     r.querySelector(".av").style.boxShadow="0 0 0 3px "+(localStorage[key("color",o)]||"#c9a45c");
     const c=r.querySelector(".badge");c.textContent=n>30?"30+":n;c.hidden=!n;$("people").append(r)}
+  $("strip").replaceChildren(...rows.filter(x=>!flag("arch",x.dataset.other)&&!flag("hidden",x.dataset.other)&&!locked(x.dataset.other)).slice(0,12).map(x=>{const b=document.createElement("button"),l=document.createElement("small");l.textContent=x.querySelector("b").textContent.split(" ")[0];b.append(x.querySelector(".av").cloneNode(true),l);b.onclick=run(()=>open(x.dataset.other));return b}));
   $("archBtn").hidden=!showArch&&!archived;$("archBtn").textContent=showArch?"‹ Back to chats":"🗄 Archived ("+archived+")"}
 function rowMenu(o,name){
   $("rowName").textContent=name;$("rArch").textContent=flag("arch",o)?"Unarchive":"Archive";$("rPin").textContent=fav(o)?"Unpin":"Pin to top";
   let sure=false;$("rDel").textContent="Delete chat for me";
   const toggle=k=>{flag(k,o)?localStorage.removeItem(key(k,o)):localStorage[key(k,o)]=1;show("home");paint()};
   $("rLock").textContent=localStorage[key("lock",o)]?"🔓 Remove chat lock":"🔒 Lock chat";
-  $("rLock").onclick=run(async()=>{show("home");if(!localStorage.pin){if(!await setPin())return}else if(!await askPin("Enter your PIN",true))return;
+  $("rLock").onclick=run(async()=>{show("home");if(!localStorage.cpin){if(!await setPin("cpin"))return}else if(!await askPin("Enter your chat PIN",true,"cpin"))return;
     localStorage[key("lock",o)]?localStorage.removeItem(key("lock",o)):localStorage[key("lock",o)]=1;unlocked.delete(o);paint()});
   $("rArch").onclick=()=>toggle("arch");$("rPin").onclick=()=>toggle("fav");
   $("rDel").onclick=()=>{if(!sure){sure=true;$("rDel").textContent="Tap again to delete";return}
@@ -360,17 +377,18 @@ const go=run(()=>open(other));b.onclick=e=>{if(!held)go(e)};return b}));
     $("people").replaceChildren(...rows);paint()};
   const q=c=>F.query(F.collection(db,c),F.where("members","array-contains",me)),bad=e=>note(e.code);
   const s1=F.onSnapshot(q("chats"),s=>{found.c=s.docs.map(d=>d.data().members.find(m=>m!==me)??me);render()},bad);
-  const s2=F.onSnapshot(q("groups"),s=>{found.g=s.docs.map(d=>{users.delete("g:"+d.id);return"g:"+d.id});render()},bad);
+  const s2=F.onSnapshot(q("groups"),s=>{found.g=s.docs.map(d=>{const g=d.data();users.set("g:"+d.id,{...g,about:(g.members?.length||0)+" members"});return"g:"+d.id});render()},bad);
   stopHome=()=>{s1();s2()}}
 async function open(other){
-  if(localStorage[key("lock",other)]&&!unlocked.has(other)){if(!await askPin("Enter PIN to open this chat",true))return;unlocked.add(other)}
+  if(localStorage[key("lock",other)]&&!unlocked.has(other)){if(!await askPin("Enter chat PIN",true,"cpin"))return;unlocked.add(other)}
   $("send").hidden=false;if(isG(other))userOf(other).then(g=>{if(current===other)$("send").hidden=!!g.onlyAdmins&&g.admin!==me&&!(g.admins||[]).includes(me)});
   const [root,id]=path(other);
   current=lastPeer=other;$("sheet").hidden=true;userOf(other).then(p=>{if(current!==other)return;presence(other,p.about);const ok=String(p.photo).startsWith("data:image/");$("peerPic").hidden=!ok;if(ok)$("peerPic").src=p.photo});setReply("");applyWall();$("tray").hidden=true;$("peer").textContent=await nameOf(other);$("list").replaceChildren();show("chat");stopChat?.();
   msgs=F.collection(db,root,id,"messages");$("onceBtn").hidden=isG(other);
   const chat=F.doc(db,root,id),gone=()=>JSON.parse(localStorage["gone:"+me]||"[]");
   let docs=[],pin=null,count=0,picked=null,readAt=0,delAt=0,sent=0;
-  const seenNow=()=>{if(localStorage.noRead||document.hidden||current!==other)return;const t=Math.max(0,...docs.filter(d=>d.data().from===other).map(d=>at(d.data())));
+  let gd={};const readOf=e=>gd.read?.[e]?.toMillis?.()||0,seenAll=t=>(gd.members||[]).length>1&&gd.members.every(e=>e===me||readOf(e)>=t);
+  const seenNow=()=>{if(localStorage.noRead||document.hidden||current!==other)return;const t=Math.max(0,...docs.filter(d=>isG(other)?d.data().from!==me:d.data().from===other).map(d=>at(d.data())));
     if(t>sent){sent=t;if(t>+(localStorage[key("sent",other)]||0)){localStorage[key("sent",other)]=t;F.updateDoc(chat,new F.FieldPath("read",me),F.serverTimestamp()).catch(()=>{})}}};
   redraw=()=>seenNow();
   const selBar=()=>{$("selBar").hidden=!picked;if(picked)$("selCount").textContent=picked.size+" selected"};selBar();
@@ -387,7 +405,7 @@ async function open(other){
       const small=document.createElement("small");small.textContent=(m.edited?"edited · ":"")+t.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
       x.append(small);
       if(isG(other)&&m.from!==me){const w=document.createElement("span");w.className="who";userOf(m.from).then(p=>w.textContent=p.name||"Member");x.prepend(w)}
-      if(m.from===me&&!isG(other)){const o=document.createElement("span"),seen=!d.metadata.hasPendingWrites&&at(m)<=readAt;o.className="tick"+(seen?" seen":"");o.textContent=d.metadata.hasPendingWrites?"🕓":seen||at(m)<=delAt?"✓✓":"✓";small.append(o)}
+      if(m.from===me){const o=document.createElement("span"),seen=!d.metadata.hasPendingWrites&&(isG(other)?seenAll(at(m)):at(m)<=readAt);o.className="tick"+(seen?" seen":"");o.textContent=d.metadata.hasPendingWrites?"🕓":seen||at(m)<=delAt?"✓✓":"✓";small.append(o)}
       if(m.file){const once=m.file.once;x.insertBefore(document.createTextNode(once?"① View once "+(m.file.type.startsWith("video/")?"video":"photo"):"📎 "+m.file.name+" ("+mb(m.file.size)+")"),small);if(once&&m.from!==me){const b=document.createElement("button");b.textContent=localStorage["opened:"+m.file.id]?"Opened":"View";b.disabled=!!localStorage["opened:"+m.file.id];b.ontouchstart=b.ontouchend=v=>v.stopPropagation();b.onclick=v=>{v.stopPropagation();viewOnce(m.file,b)};x.insertBefore(b,small)}else if(m.from!==me){const b=document.createElement("button");b.textContent="Download";b.ontouchstart=b.ontouchend=v=>v.stopPropagation();b.onclick=v=>{v.stopPropagation();download(m.file,b)};x.insertBefore(b,small)}}
       const re=Object.values(m.react||{});if(re.length){const e=document.createElement("span");e.className="re";e.textContent=re.join("");small.append(" ",e)}
       if(picked){x.classList.toggle("sel",picked.has(d.id));x.onclick=()=>{picked.has(d.id)?picked.delete(d.id):picked.add(d.id);selBar();draw()};out.push(x);continue}
@@ -409,7 +427,8 @@ async function open(other){
     $("aEdit").onclick=()=>{$("editText").value=m.text;show("editBox");
       $("saveEdit").onclick=run(async()=>{const text=$("editText").value.trim();if(!text)return;await F.updateDoc(ref,{text,edited:true});if(isPin)await F.updateDoc(chat,{pin:{id:mid,text}});done()})};
     $("aReply").onclick=()=>{done();setReply((m.text||"Picture").slice(0,120));$("text").focus()};
-    $("aInfo").onclick=()=>{done();note("Sent "+(m.at?.toDate?.()||new Date()).toLocaleString()+(mine?(at(m)<=readAt?" · Read":" · Not read yet"):""))};
+    $("aInfo").onclick=async()=>{done();if(isG(other)&&mine){const yes=[],no=[];for(const e of (gd.members||[]).filter(e=>e!==me)){const n=(await userOf(e)).name||"Member";(readOf(e)>=at(m)?yes:no).push(n)}
+      $("seenYes").textContent=yes.join(", ")||"Nobody yet";$("seenNo").textContent=no.join(", ")||"Everyone has seen it";$("seenBy").hidden=false;return}note("Sent "+(m.at?.toDate?.()||new Date()).toLocaleString()+(mine?(at(m)<=readAt?" · Read":" · Not read yet"):""))};
     const q=["👍","❤️","😂","😮","😢","🙏"].map(e=>{const b=document.createElement("button");b.textContent=e;b.onclick=run(async()=>{done();await F.updateDoc(ref,new F.FieldPath("react",me),m.react?.[me]===e?F.deleteField():e)});return b});
     const more=document.createElement("button");more.textContent="+";more.onclick=()=>{$("act").hidden=true;reactTo(mid,m);$("more5").hidden=false};
     $("quick").replaceChildren(...q,more);$("act").hidden=false}
@@ -425,7 +444,7 @@ async function open(other){
   const stopMsgs=F.onSnapshot(F.query(msgs,F.orderBy("at"),F.limitToLast(60)),s=>{
     if(current===other&&!document.hidden){markRead(other,s.docs.map(d=>d.data()));unread[other]=0;paint()}
     docs=s.docs;draw();seenNow();remember(other,docs);if(s.docs.length>count)$("list").scrollTop=1e9;count=s.docs.length},e=>note(e.code));
-  const stopPin=F.onSnapshot(chat,s=>{pin=s.data()?.pin||null;const v=s.data({serverTimestamps:"estimate"});readAt=v?.read?.[other]?.toMillis?.()||0;delAt=v?.delivered?.[other]?.toMillis?.()||0;draw()},e=>note(e.code));
+  const stopPin=F.onSnapshot(chat,s=>{pin=s.data()?.pin||null;const v=s.data({serverTimestamps:"estimate"});readAt=v?.read?.[other]?.toMillis?.()||0;delAt=v?.delivered?.[other]?.toMillis?.()||0;gd=v||{};draw()},e=>note(e.code));
   stopChat=()=>{stopMsgs();stopPin()}}
 $("more").onclick=()=>show("menu");$("toPw").onclick=()=>show("pw");
 document.querySelectorAll(".back").forEach(b=>b.onclick=()=>show("home"));
@@ -526,7 +545,7 @@ $("saveUn").onclick=run(async()=>{const u=$("un").value.trim().toLowerCase();if(
   const b=F.writeBatch(db);b.set(ref,{email:me});b.set(F.doc(db,"users",me),{username:u},{merge:true});await b.commit();users.delete(me);show("home");note("Your username is @"+u)});
 const banner=(text,act)=>{$("upd").textContent=text;$("upd").hidden=false;$("upd").onclick=act};
 window.updateReady=()=>banner("✨ Update your app. Tap here.",()=>window.Phone?.restart());
-$("newBtn").onclick=()=>note("Version 3.7: app and chat lock, more admins, message yourself and new styles.");
+$("newBtn").onclick=()=>note("Version 3.8: a new design (switch back any time), separate PINs and group seen list.");
 document.addEventListener("click",e=>{const i=e.target;if(i.tagName==="IMG"&&(i.id==="peerPic"||i.closest("#whoPic")||i.closest("#myPic")||i.closest("#gPic"))){const z=document.createElement("img");z.src=i.src;z.style.width="100%";z.onclick=()=>z.style.transform=z.style.transform?"":"scale(2.2)";$("media").replaceChildren(z);$("view").hidden=false}});
 async function claim(u){const b=F.writeBatch(db);b.set(F.doc(db,"usernames",u),{email:me});b.set(F.doc(db,"users",me),{username:u},{merge:true});await b.commit();users.delete(me)}
 function askName(){userOf(me).then(async p=>{const want=localStorage["want:"+me];if(!p.username&&want){try{await claim(want);p={username:want}}catch(e){}localStorage.removeItem("want:"+me)}
@@ -546,11 +565,14 @@ const unlocked=new Set();let pinDone=null,pinCheck=null,away=0;
 const hash=async p=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("rchat"+p)))].join(".");
 function pinBox(title,cancel,check){pinDone?.(false);$("lockTitle").textContent=title;$("pin").value="";$("pinNo").hidden=!cancel;$("lock").hidden=false;pinCheck=check;return new Promise(ok=>pinDone=ok)}
 const endPin=v=>{$("lock").hidden=true;const f=pinDone;pinDone=null;f?.(v)};
-const askPin=(title,cancel)=>pinBox(title,cancel,async v=>{if(await hash(v)!==localStorage.pin)throw Error("Wrong PIN");return true});
-async function setPin(){let first="";if(!await pinBox("Create a PIN",true,async v=>{if(!/^\d{4,8}$/.test(v))throw Error("Use 4 to 8 digits");first=v;return true}))return false;
-  return pinBox("Enter the PIN again",true,async v=>{if(v!==first)throw Error("PINs do not match");localStorage.pin=await hash(v);return true})}
+const askPin=(title,cancel,k="pin")=>pinBox(title,cancel,async v=>{if(await hash(v)!==localStorage[k])throw Error("Wrong PIN");return true});
+async function setPin(k="pin"){let first="";if(!await pinBox("Create a PIN",true,async v=>{if(!/^\d{4,8}$/.test(v))throw Error("Use 4 to 8 digits");first=v;return true}))return false;
+  return pinBox("Enter the PIN again",true,async v=>{if(v!==first)throw Error("PINs do not match");localStorage[k]=await hash(v);return true})}
 $("pinOk").onclick=run(async()=>{if(await pinCheck($("pin").value))endPin(true)});$("pinNo").onclick=()=>endPin(false);
-const forget=()=>{localStorage.removeItem("pin");localStorage.removeItem("appLock")};
+if(localStorage.pin&&!localStorage.cpin)localStorage.cpin=localStorage.pin;
+const changePin=async(k,label)=>{if(localStorage[k]&&!await askPin("Current "+label,true,k))return;if(await setPin(k))note(label+" saved")};
+$("appPinBtn").onclick=run(()=>changePin("pin","app PIN"));$("chatPinBtn").onclick=run(()=>changePin("cpin","chat PIN"));
+const forget=()=>{localStorage.removeItem("pin");localStorage.removeItem("cpin");localStorage.removeItem("appLock")};
 $("pinForgot").onclick=()=>{forget();Object.keys(localStorage).filter(k=>k.startsWith("lock:")).forEach(k=>localStorage.removeItem(k));endPin(false);Au.signOut(auth)};
 const lockLabel=()=>$("lockBtn").textContent="🔒 App lock: "+(localStorage.appLock?"ON":"OFF");lockLabel();
 $("lockBtn").onclick=run(async()=>{if(localStorage.appLock){if(await askPin("Enter PIN to turn off",true))localStorage.removeItem("appLock")}else{if(localStorage.pin?await askPin("Enter your PIN",true):await setPin())localStorage.appLock=1}lockLabel()});
@@ -582,6 +604,7 @@ function gestures(x,tap,hold,swipe){
   x.ontouchcancel=()=>{clearTimeout(timer);x.style.transform=""};
   x.oncontextmenu=e=>e.preventDefault();x.onclick=tap}
 window.goBack=()=>{
+  if(!$("seenBy").hidden){show("chat");return true}
   if(!$("lock").hidden){if($("pinNo").hidden)return false;endPin(false);return true}
   if(!$("mine").hidden){show("menu");return true}
   if(!$("styles").hidden){show("menu");return true}
@@ -610,6 +633,13 @@ $("cw").onchange=run(async()=>{const f=$("cw").files[0];$("cw").value="";if(!f)r
 $("cwReset").onclick=()=>{localStorage.removeItem("chatWall");show("home");note("Default chat wallpaper")};
 const theme=()=>{const light=localStorage.theme!=="dark";document.documentElement.classList.toggle("light",light);$("theme").textContent=light?"🌙":"🌞"};theme();
 $("theme").onclick=()=>{localStorage.theme=localStorage.theme==="dark"?"light":"dark";theme()};
+const look=()=>{const c=document.documentElement.classList,on=nova();applyUi();c.toggle("nova",on);if(on)["glass","ui-liquid","ui-frost","ui-neu","ui-skeu","ui-you","ui-amoled","ui-mini"].forEach(x=>c.toggle(x,false));
+  $("expBtn").textContent=on?"🔁 Go back to Classic design":"✨ Try the new design";$("styleBtn").hidden=$("lookBtn").hidden=on;
+  document.querySelectorAll("[data-tab]").forEach(b=>b.className=b.dataset.tab===tab?"on":"");document.querySelectorAll("[data-chip]").forEach(b=>b.className=b.dataset.chip===chip?"on":"")};
+$("expBtn").onclick=()=>{nova()?localStorage.classic=1:localStorage.removeItem("classic");tab="chats";chip="all";look();show("home");paint()};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(t==="me")return $("myBtn").onclick();if(t==="set")return show("menu");tab=t;show("home");look();paint()});
+document.querySelectorAll("[data-chip]").forEach(b=>b.onclick=()=>{chip=b.dataset.chip;look();paint()});
+look();
 $("search").oninput=paint;$("archBtn").onclick=()=>{showArch=!showArch;paint()};
 $("add").onclick=()=>show("addBox");
 $("text").oninput=()=>{const t=$("text");t.style.height="";t.style.height=Math.min(t.scrollHeight,120)+"px"};
